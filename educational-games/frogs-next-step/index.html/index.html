@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5fbf7">
+<title>小青蛙的下一步｜Banana Coach</title>
+<style>
+:root{color-scheme:light;--ink:#173b34;--muted:#4d6962;--green:#176b57;--pale:#eaf6ef;--gold:#f5d77a;--line:#cfe3d8;--white:#fff}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#f5fbf7,#fff8e7);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}main{width:min(100% - 28px,760px);margin:auto;padding:24px 0 40px}.brand{font-size:.9rem;color:var(--muted);font-weight:700;letter-spacing:.04em}header{padding:12px 0 18px}h1{font-size:clamp(1.8rem,7vw,3rem);line-height:1.15;margin:.25em 0}header p{margin:0;color:var(--muted)}.card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,5vw,34px);box-shadow:0 12px 35px #173b3412}.frog{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--pale);font-size:3.5rem;margin-bottom:12px}.scene-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--green);font-weight:800}h2{font-size:1.35rem;margin:.25em 0}.scene{font-size:1.08rem;margin:.5em 0 1.2em}.choices{display:grid;gap:10px}.choice,.reset{font:inherit;font-weight:700;border:2px solid var(--green);border-radius:14px;padding:13px 16px;text-align:left;background:#fff;color:var(--ink);cursor:pointer;min-height:52px}.choice:hover,.choice:focus-visible{background:var(--pale);outline:3px solid var(--gold);outline-offset:2px}.result{margin-top:18px;padding:16px;border-radius:14px;background:#fff8e7;border:1px solid #eddaa2}.result[hidden]{display:none}.result h3{margin:0 0 4px}.result p{margin:.4em 0}.reset{margin-top:12px;text-align:center;background:var(--green);color:white}.reset:hover,.reset:focus-visible{background:#0f5142;outline:3px solid var(--gold);outline-offset:2px}.note{font-size:.92rem;color:var(--muted);margin:16px 2px 0}footer{margin-top:20px;font-size:.83rem;color:var(--muted)}button{touch-action:manipulation}@media(min-width:620px){.choices{grid-template-columns:1fr 1fr}.choice:last-child:nth-child(odd){grid-column:1/-1}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body><main>
+<div class="brand">BANANA COACH · SEL 小遊戲</div>
+<header><h1>小青蛙的下一步</h1><p>遇到卡關時，可以先停一下，看看自己想怎麼做。</p></header>
+<section class="card" aria-labelledby="scene-title">
+<div class="frog" aria-hidden="true">🐸</div><div class="progress" id="progress">場景 1 / 1</div><div class="scene-label">今天的情境</div>
+<h2 id="scene-title">池邊有一片會閃亮的水</h2><p class="scene">小青蛙和朋友來到池邊。朋友邀請牠把腳放進水裡，小青蛙還沒準備好。牠可以怎麼做？</p>
+<div class="choices" id="choices" aria-label="選一個想法">
+<button class="choice" data-title="先看看也可以" data-text="小青蛙可以站在安全的位置看看水，也可以請朋友示範。準備好之前不必勉強。" data-question="你會想先觀察什麼？">先站在安全的位置看看，再決定。</button>
+<button class="choice" data-title="說出自己的需要" data-text="小青蛙可以告訴朋友「我還沒準備好」，並問能不能先一起玩別的遊戲。" data-question="你想用什麼方式告訴朋友？">告訴朋友「我還沒準備好」。</button>
+<button class="choice" data-title="找一個小小步驟" data-text="如果小青蛙自己願意，牠可以先靠近一點或用手碰水；也可以隨時停下來。" data-question="什麼小步驟會讓你覺得自在？">如果自己願意，先用手輕輕碰一下水。</button>
+</div>
+<div class="result" id="result" role="status" aria-live="polite" hidden><h3 id="result-title"></h3><p id="result-text"></p><p><strong>一起想想：</strong><span id="result-question"></span></p><button class="reset" id="reset">再玩一次</button></div>
+<p class="note">這裡沒有標準答案。你可以選擇、改變主意、暫停，或不回答。</p></section>
+<footer>供成人陪同的教育活動使用。不是心理評量或治療工具；成人仍須負責現場安全。</footer></main>
+<script>
+const choices=document.querySelector('#choices'),result=document.querySelector('#result');
+for(const button of document.querySelectorAll('.choice')){button.addEventListener('click',()=>{document.querySelector('#result-title').textContent=button.dataset.title;document.querySelector('#result-text').textContent=button.dataset.text;document.querySelector('#result-question').textContent=button.dataset.question;result.hidden=false;choices.hidden=true;document.querySelector('#reset').focus()})}
+document.querySelector('#reset').addEventListener('click',()=>{result.hidden=true;choices.hidden=false;document.querySelector('.choice').focus()});
+</script></body></html>
